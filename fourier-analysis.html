@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fourier Analysis - Mathematical Reference</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/math-reference.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Fourier Analysis</h1>
+                <p class="subtitle">The Mathematical Foundation of Frequency Analysis</p>
+            </div>
+        </header>
+
+        <main class="math-reference">
+            <!-- Introduction -->
+            <section class="intro-section">
+                <div class="definition-box">
+                    <h2>Fundamental Definition</h2>
+                    <p class="definition-text">
+                        <strong>Fourier Analysis</strong> is a mathematical method for decomposing complex periodic functions into infinite sums of simple trigonometric functions (sines and cosines), revealing the frequency content of signals in the frequency domain.
+                    </p>
+                </div>
+                
+                <div class="historical-context">
+                    <h3>Historical Development</h3>
+                    <p>
+                        Developed by <strong>Jean-Baptiste Joseph Fourier</strong> (1768-1830) in his work on heat conduction equations, 
+                        Fourier analysis has become one of the most important mathematical tools in physics, engineering, and signal processing. 
+                        Fourier's groundbreaking insight was that any periodic function, no matter how complex, could be expressed as a sum 
+                        of simple sinusoidal waves.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Mathematical Theory -->
+            <section class="theory-section">
+                <h2>Mathematical Foundations</h2>
+                
+                <div class="theorem-box">
+                    <h3>Fourier Series (Periodic Functions)</h3>
+                    <div class="math-content">
+                        <p>For a periodic function $f(t)$ with period $T$, the Fourier series representation is:</p>
+                        
+                        <div class="formula-block">
+                            $$f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos\left(\frac{2\pi nt}{T}\right) + b_n \sin\left(\frac{2\pi nt}{T}\right) \right]$$
+                        </div>
+                        
+                        <div class="coefficient-formulas">
+                            <h4>Fourier Coefficients:</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>DC Component:</strong>
+                                    $$a_0 = \frac{2}{T} \int_0^T f(t) \, dt$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Cosine Coefficients:</strong>
+                                    $$a_n = \frac{2}{T} \int_0^T f(t) \cos\left(\frac{2\pi nt}{T}\right) dt$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Sine Coefficients:</strong>
+                                    $$b_n = \frac{2}{T} \int_0^T f(t) \sin\left(\frac{2\pi nt}{T}\right) dt$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Complex Fourier Series</h3>
+                    <div class="math-content">
+                        <p>Using Euler's formula $e^{i\theta} = \cos\theta + i\sin\theta$, we can express the Fourier series in complex exponential form:</p>
+                        
+                        <div class="formula-block">
+                            $$f(t) = \sum_{n=-\infty}^{\infty} c_n e^{i\omega_0 nt}$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            <strong>where:</strong> $\omega_0 = \frac{2\pi}{T}$ (fundamental angular frequency)
+                        </div>
+                        
+                        <div class="formula-block">
+                            $$c_n = \frac{1}{T} \int_0^T f(t) e^{-i\omega_0 nt} dt$$
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Fourier Transform (Non-Periodic Functions)</h3>
+                    <div class="math-content">
+                        <p>For non-periodic functions, we extend to the continuous Fourier Transform:</p>
+                        
+                        <div class="formula-group">
+                            <div class="formula-item">
+                                <strong>Forward Transform:</strong>
+                                $$F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} dt$$
+                            </div>
+                            <div class="formula-item">
+                                <strong>Inverse Transform:</strong>
+                                $$f(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega) e^{i\omega t} d\omega$$
+                            </div>
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Key Properties:</h4>
+                            <ul>
+                                <li><strong>Linearity:</strong> $\mathcal{F}\{af(t) + bg(t)\} = a\mathcal{F}\{f(t)\} + b\mathcal{F}\{g(t)\}$</li>
+                                <li><strong>Time Shifting:</strong> $\mathcal{F}\{f(t-a)\} = e^{-i\omega a}F(\omega)$</li>
+                                <li><strong>Frequency Shifting:</strong> $\mathcal{F}\{e^{i\omega_0 t}f(t)\} = F(\omega - \omega_0)$</li>
+                                <li><strong>Scaling:</strong> $\mathcal{F}\{f(at)\} = \frac{1}{|a|}F\left(\frac{\omega}{a}\right)$</li>
+                                <li><strong>Convolution:</strong> $\mathcal{F}\{f * g\} = \mathcal{F}\{f\} \cdot \mathcal{F}\{g\}$</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discrete Fourier Transform -->
+            <section class="dft-section">
+                <h2>Discrete Fourier Transform (DFT)</h2>
+                
+                <div class="theorem-box">
+                    <h3>Digital Signal Processing Foundation</h3>
+                    <div class="math-content">
+                        <p>For discrete signals sampled at regular intervals, we use the DFT:</p>
+                        
+                        <div class="formula-block">
+                            $$X[k] = \sum_{n=0}^{N-1} x[n] e^{-i2\pi kn/N} \quad \text{for } k = 0, 1, \ldots, N-1$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            $$x[n] = \frac{1}{N} \sum_{k=0}^{N-1} X[k] e^{i2\pi kn/N} \quad \text{for } n = 0, 1, \ldots, N-1$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>Parameter Definitions:</h4>
+                            <ul>
+                                <li><strong>$x[n]$:</strong> Input signal samples (time domain)</li>
+                                <li><strong>$X[k]$:</strong> Frequency domain coefficients</li>
+                                <li><strong>$N$:</strong> Number of samples (transform size)</li>
+                                <li><strong>$k$:</strong> Frequency bin index</li>
+                                <li><strong>$n$:</strong> Time sample index</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Fast Fourier Transform (FFT)</h3>
+                    <div class="math-content">
+                        <p>The FFT is an efficient algorithm for computing the DFT, reducing complexity from $O(N^2)$ to $O(N \log N)$.</p>
+                        
+                        <div class="algorithm-box">
+                            <h4>Cooley-Tukey Algorithm (Radix-2)</h4>
+                            <p>For $N = 2^m$, the DFT can be decomposed into smaller DFTs:</p>
+                            
+                            <div class="formula-block">
+                                $$X[k] = X_{\text{even}}[k] + e^{-i2\pi k/N} X_{\text{odd}}[k]$$
+                            </div>
+                            
+                            <div class="formula-block">
+                                $$X[k + N/2] = X_{\text{even}}[k] - e^{-i2\pi k/N} X_{\text{odd}}[k]$$
+                            </div>
+                            
+                            <p>where $X_{\text{even}}$ and $X_{\text{odd}}$ are DFTs of the even and odd-indexed samples.</p>
+                        </div>
+                        
+                        <div class="complexity-analysis">
+                            <h4>Computational Complexity:</h4>
+                            <ul>
+                                <li><strong>Naive DFT:</strong> $N^2$ complex multiplications</li>
+                                <li><strong>FFT:</strong> $\frac{N}{2} \log_2 N$ complex multiplications</li>
+                                <li><strong>Speed-up:</strong> Factor of $\frac{2N}{\log_2 N}$ (e.g., 186× for N=1024)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Applications -->
+            <section class="applications-section">
+                <h2>Mathematical Applications</h2>
+                
+                <div class="application-grid">
+                    <div class="application-card">
+                        <h3>🌊 Partial Differential Equations</h3>
+                        <div class="math-content">
+                            <p><strong>Heat Equation:</strong></p>
+                            <div class="formula-block">
+                                $$\frac{\partial u}{\partial t} = \alpha \frac{\partial^2 u}{\partial x^2}$$
+                            </div>
+                            <p>Fourier series solutions separate variables and solve boundary value problems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>⚛️ Quantum Mechanics</h3>
+                        <div class="math-content">
+                            <p><strong>Wave-Particle Duality:</strong></p>
+                            <div class="formula-block">
+                                $$\psi(x) = \frac{1}{\sqrt{2\pi}} \int \phi(k) e^{ikx} dk$$
+                            </div>
+                            <p>Position and momentum representations are Fourier transforms of each other.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>📊 Signal Processing</h3>
+                        <div class="math-content">
+                            <p><strong>Frequency Analysis:</strong></p>
+                            <div class="formula-block">
+                                $$|X(\omega)|^2 = \text{Power Spectral Density}$$
+                            </div>
+                            <p>Identifies frequency components and their relative strengths in signals.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🖼️ Image Processing</h3>
+                        <div class="math-content">
+                            <p><strong>2D Fourier Transform:</strong></p>
+                            <div class="formula-block">
+                                $$F(u,v) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x,y) e^{-i2\pi(ux+vy)} dx dy$$
+                            </div>
+                            <p>Enables filtering, compression, and pattern recognition in images.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Convergence and Theoretical Considerations -->
+            <section class="theory-advanced">
+                <h2>Advanced Mathematical Theory</h2>
+                
+                <div class="theorem-box">
+                    <h3>Dirichlet Conditions for Convergence</h3>
+                    <div class="math-content">
+                        <p>A periodic function $f(t)$ has a convergent Fourier series if:</p>
+                        <ol>
+                            <li>$f(t)$ is absolutely integrable over one period</li>
+                            <li>$f(t)$ has a finite number of maxima and minima</li>
+                            <li>$f(t)$ has a finite number of discontinuities</li>
+                            <li>At discontinuities, both left and right limits exist</li>
+                        </ol>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Convergence Result:</strong> At points of continuity, the series converges to $f(t)$. 
+                            At discontinuities, it converges to $\frac{1}{2}[f(t^+) + f(t^-)]$.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Parseval's Theorem</h3>
+                    <div class="math-content">
+                        <p>Energy conservation between time and frequency domains:</p>
+                        
+                        <div class="formula-block">
+                            $$\int_{-\infty}^{\infty} |f(t)|^2 dt = \frac{1}{2\pi} \int_{-\infty}^{\infty} |F(\omega)|^2 d\omega$$
+                        </div>
+                        
+                        <p>This fundamental result shows that the total energy of a signal is preserved under Fourier transformation.</p>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Uncertainty Principle</h3>
+                    <div class="math-content">
+                        <p>Heisenberg-like uncertainty between time and frequency localization:</p>
+                        
+                        <div class="formula-block">
+                            $$\Delta t \cdot \Delta \omega \geq \frac{1}{2}$$
+                        </div>
+                        
+                        <p>A signal cannot be arbitrarily localized in both time and frequency simultaneously. 
+                        This principle affects window functions in spectral analysis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Examples -->
+            <section class="examples-section">
+                <h2>Mathematical Examples</h2>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h3>Square Wave</h3>
+                        <div class="math-content">
+                            <p>A square wave with period $T$ and amplitude $A$:</p>
+                            <div class="formula-block">
+                                $$f(t) = \frac{4A}{\pi} \sum_{n=1,3,5,...}^{\infty} \frac{1}{n} \sin\left(\frac{2\pi nt}{T}\right)$$
+                            </div>
+                            <p><strong>Note:</strong> Only odd harmonics present, amplitudes decay as $1/n$.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Sawtooth Wave</h3>
+                        <div class="math-content">
+                            <p>A sawtooth wave contains all harmonics:</p>
+                            <div class="formula-block">
+                                $$f(t) = \frac{2A}{\pi} \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} \sin\left(\frac{2\pi nt}{T}\right)$$
+                            </div>
+                            <p><strong>Note:</strong> All harmonics present, alternating signs, $1/n$ decay.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Gaussian Function</h3>
+                        <div class="math-content">
+                            <p>The Fourier transform of a Gaussian is also Gaussian:</p>
+                            <div class="formula-block">
+                                $$f(t) = e^{-\alpha t^2} \xleftrightarrow{\mathcal{F}} F(\omega) = \sqrt{\frac{\pi}{\alpha}} e^{-\omega^2/(4\alpha)}$$
+                            </div>
+                            <p><strong>Property:</strong> Optimal time-frequency localization (minimum uncertainty).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Dirac Delta Function</h3>
+                        <div class="math-content">
+                            <p>The impulse function has constant spectrum:</p>
+                            <div class="formula-block">
+                                $$\delta(t) \xleftrightarrow{\mathcal{F}} 1$$
+                            </div>
+                            <p><strong>Interpretation:</strong> Perfect time localization, infinite frequency spread.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+</body>
+</html>

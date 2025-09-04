@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrum Analyzer - Fourier Music Explorer</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Real-Time Spectrum Analyzer</h1>
+                <p class="subtitle">Analyze audio frequencies using Fast Fourier Transform</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Mathematical Explanation -->
+            <section class="math-explanation detailed" aria-labelledby="math-heading">
+                <h2 id="math-heading">The Mathematics of Spectrum Analysis</h2>
+                <div class="math-grid">
+                    <div class="math-concept">
+                        <h3>Fast Fourier Transform (FFT)</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> An efficient algorithm to compute the Discrete Fourier Transform (DFT), which converts a signal from the time domain to the frequency domain.
+                        </div>
+                        <div class="formula">
+                            X(k) = Σ[n=0 to N-1] x(n) × e^(-j2πkn/N)
+                        </div>
+                        <div class="explanation">
+                            <strong>Where:</strong>
+                            <ul>
+                                <li><strong>X(k)</strong> = Frequency domain representation</li>
+                                <li><strong>x(n)</strong> = Time domain samples</li>
+                                <li><strong>N</strong> = Number of samples</li>
+                                <li><strong>k</strong> = Frequency bin index</li>
+                                <li><strong>j</strong> = Imaginary unit (√-1)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Frequency Resolution</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> The smallest frequency difference that can be distinguished by the FFT analysis.
+                        </div>
+                        <div class="formula">
+                            Δf = fs / N
+                        </div>
+                        <div class="explanation">
+                            <strong>Where:</strong>
+                            <ul>
+                                <li><strong>Δf</strong> = Frequency resolution (Hz)</li>
+                                <li><strong>fs</strong> = Sampling rate (Hz)</li>
+                                <li><strong>N</strong> = FFT size (number of points)</li>
+                            </ul>
+                            <p><strong>Example:</strong> With fs = 44,100 Hz and N = 2048, Δf ≈ 21.5 Hz</p>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Window Functions</h3>
+                        <div class="definition">
+                            <strong>Purpose:</strong> Reduce spectral leakage by smoothly tapering signal edges to zero.
+                        </div>
+                        <div class="formula">
+                            Hann: w(n) = 0.5(1 - cos(2πn/(N-1)))
+                        </div>
+                        <div class="explanation">
+                            <strong>Benefits:</strong>
+                            <ul>
+                                <li><strong>Spectral Leakage:</strong> Reduces artifacts from finite sampling</li>
+                                <li><strong>Side Lobes:</strong> Minimizes interference between frequency bins</li>
+                                <li><strong>Trade-off:</strong> Better frequency selectivity vs amplitude accuracy</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Peak Detection</h3>
+                        <div class="definition">
+                            <strong>Algorithm:</strong> Identify local maxima in the frequency spectrum to find fundamental and harmonic frequencies.
+                        </div>
+                        <div class="formula">
+                            Peak if: X(k-1) < X(k) > X(k+1) AND X(k) > threshold
+                        </div>
+                        <div class="explanation">
+                            <strong>Applications:</strong>
+                            <ul>
+                                <li><strong>Fundamental Detection:</strong> Strongest peak in musical range</li>
+                                <li><strong>Harmonic Analysis:</strong> Integer multiples of fundamental</li>
+                                <li><strong>Note Recognition:</strong> Convert frequency to musical note names</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audio Input Section -->
+            <section class="audio-input" aria-labelledby="audio-input-heading">
+                <h2 id="audio-input-heading">Audio Input</h2>
+                <div class="input-controls">
+                    <div class="microphone-controls">
+                        <button id="mic-toggle" class="mic-button" aria-label="Toggle microphone recording">
+                            <span class="mic-icon">🎤</span>
+                            <span class="mic-text">Use Microphone</span>
+                        </button>
+                        <div id="mic-status" class="status-message" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Controls -->
+            <section class="analysis-controls" aria-labelledby="controls-heading">
+                <h2 id="controls-heading">Analysis Settings</h2>
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="fft-size">FFT Size:</label>
+                        <select id="fft-size" aria-label="FFT analysis size">
+                            <option value="1024">1024 (Δf ≈ 43 Hz)</option>
+                            <option value="2048" selected>2048 (Δf ≈ 22 Hz)</option>
+                            <option value="4096">4096 (Δf ≈ 11 Hz)</option>
+                        </select>
+                        <small class="help-text">Higher values = better frequency resolution</small>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="window-function">Window Function:</label>
+                        <select id="window-function" aria-label="Window function for FFT">
+                            <option value="hann" selected>Hann (Recommended)</option>
+                            <option value="rectangular">Rectangular (No windowing)</option>
+                        </select>
+                        <small class="help-text">Hann reduces spectral leakage</small>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button id="snapshot-btn" class="action-button" disabled aria-label="Take snapshot of current spectrum">
+                            📸 Snapshot
+                        </button>
+                        <small class="help-text">Freeze analysis for detailed view</small>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button id="reset-btn" class="action-button secondary" aria-label="Reset analysis">
+                            🔄 Reset
+                        </button>
+                        <small class="help-text">Clear all data and restart</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualizations -->
+            <section class="visualizations" aria-labelledby="viz-heading">
+                <h2 id="viz-heading">Spectral Analysis</h2>
+                
+                <div class="chart-container">
+                    <canvas id="spectrum-chart" aria-label="Frequency spectrum visualization"></canvas>
+                </div>
+                
+                <!-- Live Note Detection -->
+                <div class="note-detection">
+                    <h3>Live Note Detection</h3>
+                    <div class="note-display">
+                        <div class="primary-note">
+                            <span class="note-label">Primary Note:</span>
+                            <span id="primary-note" class="note-value">--</span>
+                            <span id="primary-frequency" class="frequency-value">(-- Hz)</span>
+                        </div>
+                        <div class="detected-notes">
+                            <span class="note-label">All Detected Notes:</span>
+                            <div id="all-notes" class="notes-list">No audio detected</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="export-controls">
+                    <button id="export-png" class="export-button" disabled aria-label="Export spectrum as PNG">
+                        📊 Export PNG
+                    </button>
+                    <button id="export-csv" class="export-button" disabled aria-label="Export spectral data as CSV">
+                        📄 Export CSV
+                    </button>
+                </div>
+            </section>
+
+            <!-- Applications Section -->
+            <section class="applications">
+                <h2>Real-World Applications</h2>
+                <div class="applications-grid">
+                    <div class="application-item">
+                        <h3>🎵 Music Analysis</h3>
+                        <p>Identify chords, analyze instrument timbre, and study harmonic content in musical performances.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🔧 Audio Engineering</h3>
+                        <p>Room acoustics analysis, feedback elimination, and frequency response measurements.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🩺 Medical Diagnostics</h3>
+                        <p>Heart murmur analysis, lung sound classification, and hearing assessment.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>📡 Signal Processing</h3>
+                        <p>Radio communications, data transmission, and noise filtering applications.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+
+    <script src="src/utils.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/analysis.js"></script>
+    <script src="src/ui.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>

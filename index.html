@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fourier Music Explorer - Mathematical Music Analysis</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1>Fourier Music Explorer</h1>
+            <p class="subtitle">Where Mathematics Meets Music</p>
+            <p class="description">
+                Explore the mathematical foundations of music through interactive tools that demonstrate 
+                Fourier analysis, harmonic theory, and acoustic mathematics.
+            </p>
+        </header>
+
+        <main class="index-main">
+            <div class="tools-grid">
+                <!-- Spectrum Analyzer -->
+                <div class="tool-card">
+                    <div class="tool-icon">📊</div>
+                    <h2>Real-Time Spectrum Analyzer</h2>
+                    <div class="tool-description">
+                        <p>Analyze audio frequencies using Fast Fourier Transform (FFT) with live note detection and harmonic analysis.</p>
+                        <ul class="feature-list">
+                            <li><strong>FFT Analysis:</strong> Convert time-domain signals to frequency-domain</li>
+                            <li><strong>Peak Detection:</strong> Identify fundamental frequencies and harmonics</li>
+                            <li><strong>Note Recognition:</strong> Real-time musical note identification</li>
+                            <li><strong>Spectral Visualization:</strong> Interactive frequency vs amplitude charts</li>
+                        </ul>
+                    </div>
+                    <div class="math-preview">
+                        <strong>Key Mathematics:</strong> Fourier Transform, Signal Processing, Peak Detection Algorithms
+                    </div>
+                    <a href="spectrum-analyzer.html" class="tool-button primary">
+                        Launch Spectrum Analyzer
+                    </a>
+                </div>
+
+                <!-- Musical Interval Calculator -->
+                <div class="tool-card">
+                    <div class="tool-icon">🎵</div>
+                    <h2>Musical Interval Calculator</h2>
+                    <div class="tool-description">
+                        <p>Calculate mathematical relationships between musical frequencies and explore interval theory.</p>
+                        <ul class="feature-list">
+                            <li><strong>Frequency Ratios:</strong> Exact mathematical ratios between notes</li>
+                            <li><strong>Cents Calculation:</strong> Logarithmic interval measurement</li>
+                            <li><strong>Interval Recognition:</strong> Identify musical intervals automatically</li>
+                            <li><strong>Tuning Systems:</strong> Compare equal temperament vs just intonation</li>
+                        </ul>
+                    </div>
+                    <div class="math-preview">
+                        <strong>Key Mathematics:</strong> Logarithms, Ratio Theory, Equal Temperament
+                    </div>
+                    <a href="interval-calculator.html" class="tool-button primary">
+                        Launch Interval Calculator
+                    </a>
+                </div>
+
+                <!-- Beat Frequency Generator -->
+                <div class="tool-card">
+                    <div class="tool-icon">〰️</div>
+                    <h2>Beat Frequency Generator</h2>
+                    <div class="tool-description">
+                        <p>Generate and analyze beat frequencies to understand wave interference and acoustic phenomena.</p>
+                        <ul class="feature-list">
+                            <li><strong>Wave Interference:</strong> Demonstrate superposition of sine waves</li>
+                            <li><strong>Beat Generation:</strong> Create audible beating patterns</li>
+                            <li><strong>Amplitude Modulation:</strong> Visualize envelope mathematics</li>
+                            <li><strong>Tuning Applications:</strong> Understand piano/instrument tuning</li>
+                        </ul>
+                    </div>
+                    <div class="math-preview">
+                        <strong>Key Mathematics:</strong> Trigonometry, Wave Theory, Amplitude Modulation
+                    </div>
+                    <a href="beat-generator.html" class="tool-button primary">
+                        Launch Beat Generator
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mathematical Foundation Section -->
+            <section class="mathematical-foundation">
+                <h2>Mathematical Foundations</h2>
+                <p class="section-intro">Explore the deep mathematical principles underlying musical analysis</p>
+                <div class="math-grid">
+                    <a href="fourier-analysis.html" class="math-concept-link">
+                        <div class="math-concept clickable">
+                            <h3>Fourier Analysis</h3>
+                            <p>
+                                <strong>Definition:</strong> A mathematical technique that decomposes complex periodic functions into fundamental frequency components using orthogonal trigonometric basis functions.
+                            </p>
+                            <div class="formula">
+                                f(t) = a₀/2 + Σ[aₙcos(nω₀t) + bₙsin(nω₀t)]
+                            </div>
+                            <p>
+                                <strong>Applications:</strong> Digital signal processing, quantum mechanics, partial differential equations, image compression.
+                            </p>
+                            <div class="learn-more">Click to explore the mathematical theory →</div>
+                        </div>
+                    </a>
+
+                    <a href="equal-temperament.html" class="math-concept-link">
+                        <div class="math-concept clickable">
+                            <h3>Equal Temperament</h3>
+                            <p>
+                                <strong>Definition:</strong> A logarithmic frequency division system where each semitone represents the 12th root of 2, ensuring mathematical consistency across all keys.
+                            </p>
+                            <div class="formula">
+                                fₙ = f₀ × 2^(n/12) = f₀ × (∛2)ⁿ
+                            </div>
+                            <p>
+                                <strong>Mathematical Basis:</strong> Geometric progression with ratio ¹²√2 ≈ 1.059463094359.
+                            </p>
+                            <div class="learn-more">Click to explore tuning mathematics →</div>
+                        </div>
+                    </a>
+
+                    <a href="beat-frequency.html" class="math-concept-link">
+                        <div class="math-concept clickable">
+                            <h3>Beat Frequency & Wave Interference</h3>
+                            <p>
+                                <strong>Definition:</strong> Amplitude modulation phenomenon arising from trigonometric superposition of sinusoidal waves with closely spaced frequencies.
+                            </p>
+                            <div class="formula">
+                                f_beat = |f₁ - f₂| = envelope frequency
+                            </div>
+                            <p>
+                                <strong>Physics:</strong> Emerges from cos(A±B) trigonometric identities and wave superposition principle.
+                            </p>
+                            <div class="learn-more">Click to explore wave mathematics →</div>
+                        </div>
+                    </a>
+
+                    <a href="logarithmic-scales.html" class="math-concept-link">
+                        <div class="math-concept clickable">
+                            <h3>Logarithmic Scales & Perception</h3>
+                            <p>
+                                <strong>Definition:</strong> Non-linear measurement systems where equal increments represent constant multiplicative ratios, modeling psychoacoustic perception.
+                            </p>
+                            <div class="formula">
+                                Cents = 1200 × log₂(f₂/f₁) = 1200 × ln(f₂/f₁)/ln(2)
+                            </div>
+                            <p>
+                                <strong>Neurological Basis:</strong> Weber-Fechner law and cochlear frequency mapping follow logarithmic principles.
+                            </p>
+                            <div class="learn-more">Click to explore perception mathematics →</div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Applications Section -->
+            <section class="applications-section">
+                <h2>Real-World Applications</h2>
+                <div class="applications-grid">
+                    <div class="application">
+                        <h3>🎼 Music Technology</h3>
+                        <p>Auto-Tune, digital audio workstations, and music analysis software all rely on FFT analysis and harmonic detection.</p>
+                    </div>
+                    <div class="application">
+                        <h3>🔊 Audio Engineering</h3>
+                        <p>Room acoustics, speaker design, and noise cancellation use Fourier analysis to optimize sound quality.</p>
+                    </div>
+                    <div class="application">
+                        <h3>📡 Signal Processing</h3>
+                        <p>Radio communications, data compression, and medical imaging all use Fourier transform principles.</p>
+                    </div>
+                    <div class="application">
+                        <h3>🧠 Neuroscience</h3>
+                        <p>Brain activity analysis and cochlear implants use frequency domain analysis to understand neural signals.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Fourier Music Explorer - A Mathematical Journey Through Sound</p>
+            <p>Exploring the intersection of pure mathematics and musical beauty</p>
+        </footer>
+    </div>
+</body>
+</html>

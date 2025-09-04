@@ -1,0 +1,16 @@
+# Demo Audio File Placeholder
+
+This file would contain a sample audio file (WAV format) for demonstration purposes.
+For the actual implementation, you would need to provide a real audio file.
+
+Suggested demo content:
+- A clear piano note (e.g., A4 at 440 Hz)
+- Duration: 2-3 seconds
+- Format: WAV, 44.1 kHz, 16-bit
+- Single note without reverb or effects for clean harmonic analysis
+
+You can record your own demo file or use a sample from:
+- Online piano/keyboard
+- Audio editing software
+- Free sound libraries
+- Musical instrument recordings

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equal Temperament - Mathematical Reference</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/math-reference.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Equal Temperament</h1>
+                <p class="subtitle">Mathematical Foundations of Modern Musical Tuning</p>
+            </div>
+        </header>
+
+        <main class="math-reference">
+            <!-- Introduction -->
+            <section class="intro-section">
+                <div class="definition-box">
+                    <h2>Mathematical Definition</h2>
+                    <p class="definition-text">
+                        <strong>Equal Temperament</strong> is a logarithmic frequency division system where the octave (frequency ratio 2:1) 
+                        is divided into 12 equal multiplicative steps, each representing the 12th root of 2. This creates a geometric 
+                        progression where each semitone has the same frequency ratio: $\sqrt[12]{2} \approx 1.059463094359$.
+                    </p>
+                </div>
+                
+                <div class="historical-context">
+                    <h3>Historical Mathematical Development</h3>
+                    <p>
+                        The mathematical challenge of equal temperament emerged from the impossibility of creating a tuning system 
+                        where all intervals are mathematically pure. While <strong>Pythagorean tuning</strong> (based on 3:2 ratios) 
+                        and <strong>just intonation</strong> (based on small integer ratios) provide perfect consonances in limited 
+                        keys, they become increasingly impure in distant keys due to the mathematical incompatibility of different 
+                        prime number relationships.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Core Mathematical Theory -->
+            <section class="theory-section">
+                <h2>Mathematical Foundations</h2>
+                
+                <div class="theorem-box">
+                    <h3>The 12th Root of 2</h3>
+                    <div class="math-content">
+                        <p>The fundamental mathematical constant of equal temperament:</p>
+                        
+                        <div class="formula-block">
+                            $$r = \sqrt[12]{2} = 2^{1/12} \approx 1.059463094359$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            <strong>Exact value:</strong> $r = e^{\ln(2)/12} = e^{0.057762265...}$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Mathematical Properties:</h4>
+                            <ul>
+                                <li><strong>Irrationality:</strong> $\sqrt[12]{2}$ is irrational (cannot be expressed as a fraction)</li>
+                                <li><strong>Geometric Progression:</strong> Each semitone multiplies frequency by exactly $r$</li>
+                                <li><strong>Octave Completion:</strong> $r^{12} = 2$ (exactly one octave)</li>
+                                <li><strong>Logarithmic Spacing:</strong> Equal spacing in log-frequency domain</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Frequency Calculation Formula</h3>
+                    <div class="math-content">
+                        <p>For any note $n$ semitones above a reference frequency $f_0$:</p>
+                        
+                        <div class="formula-block">
+                            $$f_n = f_0 \times 2^{n/12}$$
+                        </div>
+                        
+                        <div class="coefficient-formulas">
+                            <h4>Standard Reference: A4 = 440 Hz</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>General Formula:</strong>
+                                    $$f_n = 440 \times 2^{(n-69)/12} \text{ Hz}$$
+                                    <p>where $n$ is the MIDI note number (A4 = 69)</p>
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Octave Relationship:</strong>
+                                    $$f_{n+12} = 2 \times f_n$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Semitone Relationship:</strong>
+                                    $$f_{n+1} = \sqrt[12]{2} \times f_n$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Cents: Logarithmic Interval Measurement</h3>
+                    <div class="math-content">
+                        <p>The cent is a logarithmic unit where 1 octave = 1200 cents, 1 semitone = 100 cents:</p>
+                        
+                        <div class="formula-block">
+                            $$\text{Cents} = 1200 \times \log_2\left(\frac{f_2}{f_1}\right) = 1200 \times \frac{\ln(f_2/f_1)}{\ln(2)}$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>Mathematical Justification:</h4>
+                            <ul>
+                                <li><strong>Logarithmic Nature:</strong> Human pitch perception follows Weber-Fechner law</li>
+                                <li><strong>Additive Property:</strong> Cents can be added/subtracted for interval calculations</li>
+                                <li><strong>Universal Scale:</strong> Works for any tuning system, not just equal temperament</li>
+                                <li><strong>Precision:</strong> 1 cent ≈ smallest perceptible pitch difference for most people</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison with Other Systems -->
+            <section class="dft-section">
+                <h2>Mathematical Comparison: Tuning Systems</h2>
+                
+                <div class="theorem-box">
+                    <h3>Just Intonation vs Equal Temperament</h3>
+                    <div class="math-content">
+                        <p>Comparison of mathematically pure ratios versus equal temperament approximations:</p>
+                        
+                        <div class="algorithm-box">
+                            <h4>Major Intervals in C Major</h4>
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Interval</th>
+                                        <th>Just Intonation</th>
+                                        <th>Equal Temperament</th>
+                                        <th>Deviation (cents)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Perfect Fifth (C-G)</strong></td>
+                                        <td>3:2 = 1.5000</td>
+                                        <td>$2^{7/12}$ ≈ 1.4983</td>
+                                        <td>-2.0¢</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Major Third (C-E)</strong></td>
+                                        <td>5:4 = 1.2500</td>
+                                        <td>$2^{4/12}$ ≈ 1.2599</td>
+                                        <td>+13.7¢</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Perfect Fourth (C-F)</strong></td>
+                                        <td>4:3 ≈ 1.3333</td>
+                                        <td>$2^{5/12}$ ≈ 1.3348</td>
+                                        <td>+2.0¢</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Major Sixth (C-A)</strong></td>
+                                        <td>5:3 ≈ 1.6667</td>
+                                        <td>$2^{9/12}$ ≈ 1.6818</td>
+                                        <td>+15.6¢</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Mathematical Trade-off:</strong> Equal temperament sacrifices perfect integer ratios 
+                            for consistent intervallic relationships across all 12 keys, enabling unlimited modulation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Pythagorean Tuning Mathematical Analysis</h3>
+                    <div class="math-content">
+                        <p>Based on perfect 3:2 fifths, leading to the Pythagorean comma:</p>
+                        
+                        <div class="formula-block">
+                            $$\text{Pythagorean Comma} = \frac{3^{12}}{2^{19}} = \frac{531441}{524288} \approx 1.0136$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            $$\text{In cents: } 1200 \times \log_2(531441/524288) \approx 23.46¢$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Mathematical Consequences:</h4>
+                            <ul>
+                                <li><strong>Perfect Fifths:</strong> Exactly 3:2 ratio (0 cents deviation)</li>
+                                <li><strong>Wolf Fifth:</strong> One fifth is 23.46¢ flat to close the circle</li>
+                                <li><strong>Major Thirds:</strong> 81:64 ≈ 1.2656 (+21.5¢ sharp vs just intonation)</li>
+                                <li><strong>Limited Modulation:</strong> Only certain keys sound acceptable</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applications and Consequences -->
+            <section class="applications-section">
+                <h2>Mathematical Applications & Consequences</h2>
+                
+                <div class="application-grid">
+                    <div class="application-card">
+                        <h3>🎼 Harmonic Series Approximation</h3>
+                        <div class="math-content">
+                            <p><strong>Natural Harmonic Series:</strong></p>
+                            <div class="formula-block">
+                                $$f_n = n \times f_0 \quad (n = 1, 2, 3, 4, ...)$$
+                            </div>
+                            <p>Equal temperament approximates but doesn't exactly match the natural harmonic series, 
+                            creating subtle beating in complex harmonies.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🔢 Number Theory Applications</h3>
+                        <div class="math-content">
+                            <p><strong>Continued Fraction Approximation:</strong></p>
+                            <div class="formula-block">
+                                $$\sqrt[12]{2} = [1; 17, 3, 1, 5, 1, 1, 4, 1, 3, 4, ...]$$
+                            </div>
+                            <p>Rational approximations enable physical instrument construction and electronic synthesis.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🎹 Keyboard Mathematics</h3>
+                        <div class="math-content">
+                            <p><strong>12-Fold Symmetry:</strong></p>
+                            <div class="formula-block">
+                                $$\text{Note}(n) = \text{Note}(n \bmod 12)$$
+                            </div>
+                            <p>The 12-semitone cycle creates mathematical periodicity that enables chord inversions 
+                            and harmonic equivalences.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🌊 Beat Frequency Analysis</h3>
+                        <div class="math-content">
+                            <p><strong>Mistuning Detection:</strong></p>
+                            <div class="formula-block">
+                                $$f_{\text{beat}} = |f_{\text{actual}} - f_{\text{ideal}}|$$
+                            </div>
+                            <p>Equal temperament's slight impurities create predictable beat patterns useful for tuning.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Mathematical Theory -->
+            <section class="theory-advanced">
+                <h2>Advanced Mathematical Considerations</h2>
+                
+                <div class="theorem-box">
+                    <h3>Group Theory and Musical Symmetry</h3>
+                    <div class="math-content">
+                        <p>Equal temperament creates a cyclic group $\mathbb{Z}_{12}$ under addition:</p>
+                        
+                        <div class="formula-block">
+                            $$\text{Pitch Class} = (\text{semitones from C}) \bmod 12$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Group Properties:</h4>
+                            <ul>
+                                <li><strong>Closure:</strong> Any combination of intervals stays within the 12-tone system</li>
+                                <li><strong>Identity:</strong> Unison (0 semitones) is the identity element</li>
+                                <li><strong>Inverses:</strong> Every interval has a complementary interval summing to 12</li>
+                                <li><strong>Associativity:</strong> $(a + b) + c = a + (b + c)$ for interval combinations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Fourier Analysis of Equal Temperament</h3>
+                    <div class="math-content">
+                        <p>The frequency spectrum of equal temperament intervals:</p>
+                        
+                        <div class="formula-block">
+                            $$\text{Harmonic Content}(n) = \sum_{k} a_k \cos(2\pi k f_n t + \phi_k)$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Spectral Analysis Results:</h4>
+                            <ul>
+                                <li><strong>Perfect Intervals:</strong> Strong harmonic alignment (low beating)</li>
+                                <li><strong>Major Thirds:</strong> Notable spectral differences from just intonation</li>
+                                <li><strong>Complex Chords:</strong> Subtle beating patterns create "warmth" and "life"</li>
+                                <li><strong>Modulation:</strong> Consistent spectral relationships across all keys</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Optimization Theory Perspective</h3>
+                    <div class="math-content">
+                        <p>Equal temperament as a solution to a constrained optimization problem:</p>
+                        
+                        <div class="formula-block">
+                            $$\min \sum_{i} w_i |r_i - \text{ideal}_i|^2 \quad \text{subject to } \prod_{j} r_j = 2$$
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Optimization Result:</strong> Equal temperament minimizes the maximum deviation 
+                            from just intonation across all possible key centers, subject to the octave constraint.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historical Examples -->
+            <section class="examples-section">
+                <h2>Historical Mathematical Developments</h2>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h3>Mersenne's Calculations (1636)</h3>
+                        <div class="math-content">
+                            <p>First systematic calculation of equal temperament ratios:</p>
+                            <div class="formula-block">
+                                $$\text{Semitone ratio} = \sqrt[12]{2} \approx 1.05946$$
+                            </div>
+                            <p><strong>Method:</strong> Used logarithm tables and geometric constructions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Bach's Mathematical Proof (1722)</h3>
+                        <div class="math-content">
+                            <p>"The Well-Tempered Clavier" as mathematical demonstration:</p>
+                            <div class="formula-block">
+                                $$\text{All 24 keys } \times \text{equal beauty} = \text{mathematical success}$$
+                            </div>
+                            <p><strong>Evidence:</strong> Composed preludes and fugues in all major and minor keys.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Ellis's Cent System (1885)</h3>
+                        <div class="math-content">
+                            <p>Precise logarithmic measurement system:</p>
+                            <div class="formula-block">
+                                $$1 \text{ cent} = \frac{1}{1200} \times \log_2(2) = \frac{1}{1200}$$
+                            </div>
+                            <p><strong>Impact:</strong> Enabled precise comparison of all tuning systems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Electronic Music Era (1950s+)</h3>
+                        <div class="math-content">
+                            <p>Perfect mathematical implementation:</p>
+                            <div class="formula-block">
+                                $$f_{\text{digital}} = f_0 \times 2^{n/12} \quad \text{(exact)}$$
+                            </div>
+                            <p><strong>Achievement:</strong> First time in history of mathematically perfect tuning.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+
+    <style>
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f0f8ff;
+        }
+    </style>
+</body>
+</html>

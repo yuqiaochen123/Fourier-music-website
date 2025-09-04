@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Frequency Generator - Fourier Music Explorer</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Beat Frequency Generator</h1>
+                <p class="subtitle">Explore wave interference and amplitude modulation</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Mathematical Explanation -->
+            <section class="math-explanation detailed" aria-labelledby="math-heading">
+                <h2 id="math-heading">The Mathematics of Beat Frequencies</h2>
+                <div class="math-grid">
+                    <div class="math-concept">
+                        <h3>Wave Superposition</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> When two or more waves meet, their amplitudes add algebraically at each point in space and time.
+                        </div>
+                        <div class="formula">
+                            y(t) = A₁sin(2πf₁t) + A₂sin(2πf₂t)
+                        </div>
+                        <div class="explanation">
+                            <strong>For equal amplitudes (A₁ = A₂ = A):</strong>
+                            <ul>
+                                <li><strong>Constructive Interference:</strong> Waves add in phase</li>
+                                <li><strong>Destructive Interference:</strong> Waves cancel when out of phase</li>
+                                <li><strong>Beat Pattern:</strong> Periodic variation in amplitude</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Beat Frequency Formula</h3>
+                        <div class="definition">
+                            <strong>Trigonometric Identity:</strong> The beat frequency emerges from the mathematical combination of two close frequencies.
+                        </div>
+                        <div class="formula">
+                            sin(2πf₁t) + sin(2πf₂t) = 2cos(π(f₁-f₂)t) × sin(π(f₁+f₂)t)
+                        </div>
+                        <div class="explanation">
+                            <strong>Components:</strong>
+                            <ul>
+                                <li><strong>Envelope:</strong> 2cos(π(f₁-f₂)t) - slow amplitude variation</li>
+                                <li><strong>Carrier:</strong> sin(π(f₁+f₂)t) - high frequency component</li>
+                                <li><strong>Beat Rate:</strong> f_beat = |f₁ - f₂|</li>
+                                <li><strong>Beat Period:</strong> T_beat = 1/|f₁ - f₂|</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Amplitude Modulation</h3>
+                        <div class="definition">
+                            <strong>Mathematical Description:</strong> The envelope function modulates the amplitude of the carrier wave.
+                        </div>
+                        <div class="formula">
+                            Envelope(t) = |2cos(π(f₁-f₂)t)|
+                        </div>
+                        <div class="explanation">
+                            <strong>Key Properties:</strong>
+                            <ul>
+                                <li><strong>Modulation Depth:</strong> 100% when f₁ ≈ f₂</li>
+                                <li><strong>Beat Frequency:</strong> Twice the envelope frequency</li>
+                                <li><strong>Audible Range:</strong> 0.5-20 Hz for clear beat perception</li>
+                                <li><strong>Tuning Applications:</strong> Beat elimination indicates perfect tuning</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Practical Applications</h3>
+                        <div class="definition">
+                            <strong>Real-World Usage:</strong> Beat frequencies have numerous applications in music and engineering.
+                        </div>
+                        <div class="formula">
+                            Tuning Accuracy = 1/T_beat seconds per beat
+                        </div>
+                        <div class="explanation">
+                            <strong>Applications:</strong>
+                            <ul>
+                                <li><strong>Piano Tuning:</strong> Eliminate beats between unisons and octaves</li>
+                                <li><strong>Guitar Tuning:</strong> Use beat elimination for precise tuning</li>
+                                <li><strong>Electronic Music:</strong> Tremolo and vibrato effects</li>
+                                <li><strong>Radio Engineering:</strong> Amplitude modulation (AM) radio</li>
+                                <li><strong>Metrology:</strong> Precision frequency measurement</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Beat Frequency Generator -->
+            <section class="music-math-tools">
+                <h2>Interactive Beat Generator</h2>
+                
+                <div class="tool-panel single">
+                    <div class="beat-generator">
+                        <div class="beat-controls">
+                            <div class="input-group">
+                                <label for="base-freq">Base Frequency (Hz):</label>
+                                <input type="number" id="base-freq" value="440" min="200" max="1000" step="1">
+                                <small class="help-text">The center frequency around which beats are generated</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="beat-rate">Beat Rate (Hz):</label>
+                                <input type="range" id="beat-rate" min="0" max="20" step="0.1" value="4">
+                                <span id="beat-rate-value" class="value">4.0 Hz</span>
+                                <small class="help-text">Number of beats per second (0 = no beating)</small>
+                            </div>
+                            <div class="input-group">
+                                <label for="volume">Volume:</label>
+                                <input type="range" id="volume" min="0" max="100" step="1" value="30">
+                                <span id="volume-value" class="value">30%</span>
+                                <small class="help-text">Keep volume low to protect hearing</small>
+                            </div>
+                        </div>
+                        <div class="beat-results">
+                            <div class="result-item">
+                                <span class="label">Frequency 1:</span>
+                                <span id="beat-freq1" class="value">438.0 Hz</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Frequency 2:</span>
+                                <span id="beat-freq2" class="value">442.0 Hz</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Beat Period:</span>
+                                <span id="beat-period" class="value">0.25 s</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Mathematical Formula:</span>
+                                <span class="formula">f_beat = |f₁ - f₂|</span>
+                            </div>
+                        </div>
+                        <div class="beat-controls-buttons">
+                            <button id="play-beats" class="tool-button">🔊 Generate Beats</button>
+                            <button id="stop-beats" class="tool-button secondary" disabled>⏹ Stop</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preset Beat Rates -->
+                <div class="preset-beats">
+                    <h3>Common Beat Frequencies</h3>
+                    <div class="presets-grid">
+                        <button class="preset-btn" data-rate="0.5">
+                            <strong>0.5 Hz</strong><br>Slow Beats<br>(2 second period)
+                        </button>
+                        <button class="preset-btn" data-rate="2">
+                            <strong>2 Hz</strong><br>Moderate Beats<br>(0.5 second period)
+                        </button>
+                        <button class="preset-btn" data-rate="4">
+                            <strong>4 Hz</strong><br>Clear Beats<br>(0.25 second period)
+                        </button>
+                        <button class="preset-btn" data-rate="8">
+                            <strong>8 Hz</strong><br>Fast Beats<br>(0.125 second period)
+                        </button>
+                        <button class="preset-btn" data-rate="15">
+                            <strong>15 Hz</strong><br>Tremolo Effect<br>(0.067 second period)
+                        </button>
+                        <button class="preset-btn" data-rate="0">
+                            <strong>0 Hz</strong><br>No Beats<br>(Perfect Unison)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wave Visualization Explanation -->
+            <section class="wave-explanation">
+                <h2>Understanding Beat Waveforms</h2>
+                <div class="wave-concepts">
+                    <div class="wave-concept">
+                        <h3>Individual Waves</h3>
+                        <p>Two sine waves of slightly different frequencies: f₁ = 440 Hz, f₂ = 444 Hz</p>
+                        <div class="wave-description">
+                            <ul>
+                                <li><strong>Wave 1:</strong> sin(2π × 440 × t)</li>
+                                <li><strong>Wave 2:</strong> sin(2π × 444 × t)</li>
+                                <li><strong>Frequency Difference:</strong> 4 Hz</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="wave-concept">
+                        <h3>Superposition Result</h3>
+                        <p>The combined waveform shows amplitude modulation at the beat frequency</p>
+                        <div class="wave-description">
+                            <ul>
+                                <li><strong>Beat Frequency:</strong> |444 - 440| = 4 Hz</li>
+                                <li><strong>Beat Period:</strong> 1/4 = 0.25 seconds</li>
+                                <li><strong>Envelope Frequency:</strong> 2 Hz (half the beat rate)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="wave-concept">
+                        <h3>Auditory Perception</h3>
+                        <p>Your ear perceives the amplitude variations as "beats" or pulsing sound</p>
+                        <div class="wave-description">
+                            <ul>
+                                <li><strong>Threshold:</strong> ~0.5 Hz minimum for beat perception</li>
+                                <li><strong>Optimal Range:</strong> 1-10 Hz for clear beats</li>
+                                <li><strong>Upper Limit:</strong> >20 Hz perceived as roughness/tremolo</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applications Section -->
+            <section class="applications">
+                <h2>Musical & Scientific Applications</h2>
+                <div class="applications-grid">
+                    <div class="application-item">
+                        <h3>🎹 Piano Tuning</h3>
+                        <p>Piano tuners use beat elimination to achieve perfect unisons and precisely tune intervals across the keyboard.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🎸 String Instrument Tuning</h3>
+                        <p>Guitarists and violinists use beats between open strings to achieve accurate relative tuning without electronic devices.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>📻 Radio Technology</h3>
+                        <p>AM radio uses the same mathematical principles to encode audio signals onto high-frequency carrier waves.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🔬 Scientific Measurement</h3>
+                        <p>Beat frequency methods provide extremely precise frequency measurements in physics and engineering applications.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experiment Ideas -->
+            <section class="experiments">
+                <h2>Try These Experiments</h2>
+                <div class="experiment-list">
+                    <div class="experiment">
+                        <h3>🔊 Beat Rate Exploration</h3>
+                        <p>Start with 0 Hz (no beats) and gradually increase to 20 Hz. Notice how the character changes from distinct beats to tremolo effect.</p>
+                    </div>
+                    <div class="experiment">
+                        <h3>🎵 Musical Intervals</h3>
+                        <p>Set beat rate to 0, then slightly detune to create beats. This demonstrates why precise tuning is important in musical performance.</p>
+                    </div>
+                    <div class="experiment">
+                        <h3>🔧 Tuning Simulation</h3>
+                        <p>Start with fast beats (high beat rate) and slowly reduce to zero. This simulates the tuning process used by musicians.</p>
+                    </div>
+                    <div class="experiment">
+                        <h3>📊 Mathematical Verification</h3>
+                        <p>Calculate beat periods manually and verify against the generated audio. Use a stopwatch to time the beats.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Beat Generator Implementation
+        class BeatGenerator {
+            constructor() {
+                this.audioContext = null;
+                this.oscillator1 = null;
+                this.oscillator2 = null;
+                this.gainNode = null;
+                this.isPlaying = false;
+                
+                this.initializeElements();
+                this.setupEventListeners();
+                this.updateDisplay();
+            }
+            
+            initializeElements() {
+                this.elements = {
+                    baseFreq: document.getElementById('base-freq'),
+                    beatRate: document.getElementById('beat-rate'),
+                    beatRateValue: document.getElementById('beat-rate-value'),
+                    volume: document.getElementById('volume'),
+                    volumeValue: document.getElementById('volume-value'),
+                    beatFreq1: document.getElementById('beat-freq1'),
+                    beatFreq2: document.getElementById('beat-freq2'),
+                    beatPeriod: document.getElementById('beat-period'),
+                    playBeats: document.getElementById('play-beats'),
+                    stopBeats: document.getElementById('stop-beats')
+                };
+            }
+            
+            setupEventListeners() {
+                this.elements.baseFreq.addEventListener('input', () => this.updateDisplay());
+                this.elements.beatRate.addEventListener('input', () => {
+                    this.elements.beatRateValue.textContent = parseFloat(this.elements.beatRate.value).toFixed(1) + ' Hz';
+                    this.updateDisplay();
+                });
+                this.elements.volume.addEventListener('input', () => {
+                    this.elements.volumeValue.textContent = this.elements.volume.value + '%';
+                    if (this.isPlaying) this.updateVolume();
+                });
+                
+                this.elements.playBeats.addEventListener('click', () => this.startBeating());
+                this.elements.stopBeats.addEventListener('click', () => this.stopBeating());
+                
+                // Preset buttons
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const rate = parseFloat(btn.dataset.rate);
+                        this.elements.beatRate.value = rate;
+                        this.elements.beatRateValue.textContent = rate.toFixed(1) + ' Hz';
+                        this.updateDisplay();
+                    });
+                });
+            }
+            
+            updateDisplay() {
+                const baseFreq = parseFloat(this.elements.baseFreq.value);
+                const beatRate = parseFloat(this.elements.beatRate.value);
+                
+                const freq1 = baseFreq - (beatRate / 2);
+                const freq2 = baseFreq + (beatRate / 2);
+                const period = beatRate > 0 ? (1 / beatRate) : Infinity;
+                
+                this.elements.beatFreq1.textContent = freq1.toFixed(1) + ' Hz';
+                this.elements.beatFreq2.textContent = freq2.toFixed(1) + ' Hz';
+                this.elements.beatPeriod.textContent = period === Infinity ? '∞' : period.toFixed(3) + ' s';
+            }
+            
+            async initializeAudioContext() {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    if (this.audioContext.state === 'suspended') {
+                        await this.audioContext.resume();
+                    }
+                }
+            }
+            
+            async startBeating() {
+                try {
+                    await this.initializeAudioContext();
+                    
+                    const baseFreq = parseFloat(this.elements.baseFreq.value);
+                    const beatRate = parseFloat(this.elements.beatRate.value);
+                    const volume = parseFloat(this.elements.volume.value) / 100;
+                    
+                    const freq1 = baseFreq - (beatRate / 2);
+                    const freq2 = baseFreq + (beatRate / 2);
+                    
+                    // Create gain node for volume control
+                    this.gainNode = this.audioContext.createGain();
+                    this.gainNode.gain.setValueAtTime(volume * 0.1, this.audioContext.currentTime);
+                    this.gainNode.connect(this.audioContext.destination);
+                    
+                    // Create oscillators
+                    this.oscillator1 = this.audioContext.createOscillator();
+                    this.oscillator2 = this.audioContext.createOscillator();
+                    
+                    this.oscillator1.type = 'sine';
+                    this.oscillator2.type = 'sine';
+                    this.oscillator1.frequency.setValueAtTime(freq1, this.audioContext.currentTime);
+                    this.oscillator2.frequency.setValueAtTime(freq2, this.audioContext.currentTime);
+                    
+                    // Create individual gain nodes
+                    const gain1 = this.audioContext.createGain();
+                    const gain2 = this.audioContext.createGain();
+                    gain1.gain.setValueAtTime(0.5, this.audioContext.currentTime);
+                    gain2.gain.setValueAtTime(0.5, this.audioContext.currentTime);
+                    
+                    // Connect audio graph
+                    this.oscillator1.connect(gain1);
+                    this.oscillator2.connect(gain2);
+                    gain1.connect(this.gainNode);
+                    gain2.connect(this.gainNode);
+                    
+                    // Start oscillators
+                    this.oscillator1.start();
+                    this.oscillator2.start();
+                    
+                    this.isPlaying = true;
+                    this.elements.playBeats.disabled = true;
+                    this.elements.stopBeats.disabled = false;
+                    
+                } catch (error) {
+                    console.error('Error starting beat generation:', error);
+                    alert('Error starting audio. Please check your browser permissions.');
+                }
+            }
+            
+            stopBeating() {
+                if (this.oscillator1) {
+                    this.oscillator1.stop();
+                    this.oscillator1 = null;
+                }
+                
+                if (this.oscillator2) {
+                    this.oscillator2.stop();
+                    this.oscillator2 = null;
+                }
+                
+                if (this.gainNode) {
+                    this.gainNode.disconnect();
+                    this.gainNode = null;
+                }
+                
+                this.isPlaying = false;
+                this.elements.playBeats.disabled = false;
+                this.elements.stopBeats.disabled = true;
+            }
+            
+            updateVolume() {
+                if (this.gainNode) {
+                    const volume = parseFloat(this.elements.volume.value) / 100;
+                    this.gainNode.gain.setValueAtTime(volume * 0.1, this.audioContext.currentTime);
+                }
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new BeatGenerator();
+        });
+    </script>
+</body>
+</html>

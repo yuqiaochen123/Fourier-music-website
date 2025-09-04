@@ -1,0 +1,35 @@
+{
+  "name": "fourier-music-explorer",
+  "version": "1.0.0",
+  "description": "A web-based application that analyzes musical notes through FFT and visualizes harmonic spectra",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -c-1"
+  },
+  "keywords": [
+    "fourier",
+    "fft",
+    "music",
+    "analysis",
+    "harmonics",
+    "spectrum",
+    "mathematics",
+    "education",
+    "web-audio"
+  ],
+  "author": "Fourier Music Explorer",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/fourier-music-explorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/fourier-music-explorer/issues"
+  },
+  "homepage": "https://github.com/your-username/fourier-music-explorer#readme"
+}

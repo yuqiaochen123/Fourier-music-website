@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musical Interval Calculator - Fourier Music Explorer</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Musical Interval Calculator</h1>
+                <p class="subtitle">Explore the mathematical relationships between musical frequencies</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Mathematical Explanation -->
+            <section class="math-explanation detailed" aria-labelledby="math-heading">
+                <h2 id="math-heading">The Mathematics of Musical Intervals</h2>
+                <div class="math-grid">
+                    <div class="math-concept">
+                        <h3>Frequency Ratios</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> The mathematical relationship between two frequencies, expressed as a ratio of the higher frequency to the lower frequency.
+                        </div>
+                        <div class="formula">
+                            Ratio = f₂ / f₁
+                        </div>
+                        <div class="explanation">
+                            <strong>Common Musical Ratios:</strong>
+                            <ul>
+                                <li><strong>Octave:</strong> 2:1 (double the frequency)</li>
+                                <li><strong>Perfect Fifth:</strong> 3:2 (e.g., 660Hz / 440Hz)</li>
+                                <li><strong>Perfect Fourth:</strong> 4:3</li>
+                                <li><strong>Major Third:</strong> 5:4</li>
+                                <li><strong>Minor Third:</strong> 6:5</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Cents</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> A logarithmic unit of musical interval measurement. One octave = 1200 cents, one semitone = 100 cents.
+                        </div>
+                        <div class="formula">
+                            Cents = 1200 × log₂(f₂/f₁)
+                        </div>
+                        <div class="explanation">
+                            <strong>Why Logarithmic?</strong>
+                            <ul>
+                                <li><strong>Human Perception:</strong> We perceive pitch ratios, not differences</li>
+                                <li><strong>Equal Intervals:</strong> Each semitone sounds equally spaced</li>
+                                <li><strong>Additive Property:</strong> Cents can be added/subtracted</li>
+                            </ul>
+                            <p><strong>Example:</strong> A perfect fifth = 702 cents (not exactly 700)</p>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Equal Temperament</h3>
+                        <div class="definition">
+                            <strong>Definition:</strong> A tuning system where the octave is divided into 12 equal logarithmic parts (semitones).
+                        </div>
+                        <div class="formula">
+                            fₙ = f₀ × 2^(n/12)
+                        </div>
+                        <div class="explanation">
+                            <strong>Historical Context:</strong>
+                            <ul>
+                                <li><strong>Problem:</strong> Just intonation doesn't work for all keys</li>
+                                <li><strong>Solution:</strong> Bach's "Well-Tempered Clavier" demonstrated equal temperament</li>
+                                <li><strong>Compromise:</strong> No interval is perfectly in tune, but all are usable</li>
+                                <li><strong>Mathematical Beauty:</strong> 12th root of 2 ≈ 1.05946</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="math-concept">
+                        <h3>Just Intonation vs Equal Temperament</h3>
+                        <div class="definition">
+                            <strong>Comparison:</strong> Mathematical precision vs practical functionality in different tuning systems.
+                        </div>
+                        <div class="formula">
+                            Just Fifth: 3:2 = 1.5000 (702.0¢)
+                            <br>Equal Fifth: 2^(7/12) ≈ 1.4983 (700.0¢)
+                        </div>
+                        <div class="explanation">
+                            <strong>Trade-offs:</strong>
+                            <ul>
+                                <li><strong>Just Intonation:</strong> Perfect ratios, limited key modulation</li>
+                                <li><strong>Equal Temperament:</strong> Slightly impure ratios, unlimited modulation</li>
+                                <li><strong>Beat Frequencies:</strong> Mistuned intervals create audible beats</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Musical Interval Calculator -->
+            <section class="music-math-tools">
+                <h2>Interactive Interval Calculator</h2>
+                
+                <div class="tool-panel single">
+                    <div class="interval-calculator">
+                        <div class="frequency-inputs">
+                            <div class="input-group">
+                                <label for="freq1">Frequency 1 (Hz):</label>
+                                <input type="number" id="freq1" value="440" min="80" max="2000" step="0.1">
+                                <span id="note1" class="note-display">A4</span>
+                            </div>
+                            <div class="input-group">
+                                <label for="freq2">Frequency 2 (Hz):</label>
+                                <input type="number" id="freq2" value="660" min="80" max="2000" step="0.1">
+                                <span id="note2" class="note-display">E5</span>
+                            </div>
+                        </div>
+                        <div class="interval-results">
+                            <div class="result-item">
+                                <span class="label">Musical Interval:</span>
+                                <span id="interval-name" class="value">Perfect Fifth</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Frequency Ratio:</span>
+                                <span id="frequency-ratio" class="value">3:2 (1.500)</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Cents:</span>
+                                <span id="cents-value" class="value">702¢</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Semitones:</span>
+                                <span id="semitones-value" class="value">7.02</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Equal Temperament Deviation:</span>
+                                <span id="et-deviation" class="value">+2.0¢</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preset Intervals -->
+                <div class="preset-intervals">
+                    <h3>Common Musical Intervals</h3>
+                    <div class="presets-grid">
+                        <button class="preset-btn" data-ratio="1" data-name="Unison">
+                            <strong>Unison</strong><br>1:1 (0¢)
+                        </button>
+                        <button class="preset-btn" data-ratio="1.125" data-name="Major Second">
+                            <strong>Major Second</strong><br>9:8 (204¢)
+                        </button>
+                        <button class="preset-btn" data-ratio="1.25" data-name="Major Third">
+                            <strong>Major Third</strong><br>5:4 (386¢)
+                        </button>
+                        <button class="preset-btn" data-ratio="1.333" data-name="Perfect Fourth">
+                            <strong>Perfect Fourth</strong><br>4:3 (498¢)
+                        </button>
+                        <button class="preset-btn" data-ratio="1.5" data-name="Perfect Fifth">
+                            <strong>Perfect Fifth</strong><br>3:2 (702¢)
+                        </button>
+                        <button class="preset-btn" data-ratio="2" data-name="Octave">
+                            <strong>Octave</strong><br>2:1 (1200¢)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applications Section -->
+            <section class="applications">
+                <h2>Applications in Music & Mathematics</h2>
+                <div class="applications-grid">
+                    <div class="application-item">
+                        <h3>🎼 Composition & Theory</h3>
+                        <p>Understanding interval relationships helps composers create harmonies and analyze chord progressions mathematically.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🎹 Instrument Tuning</h3>
+                        <p>Piano tuners use beat frequencies and cent measurements to achieve optimal temperament across all keys.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>📐 Mathematical Modeling</h3>
+                        <p>Logarithmic scales in music theory parallel applications in physics, economics, and data science.</p>
+                    </div>
+                    <div class="application-item">
+                        <h3>🧮 Number Theory</h3>
+                        <p>Rational number approximations and continued fractions find practical applications in musical tuning systems.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historical Context -->
+            <section class="historical-context">
+                <h2>Historical Mathematical Development</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>~500 BCE - Pythagoras</h3>
+                        <p>Discovered mathematical ratios in music using string lengths. The 3:2 ratio produces a perfect fifth.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>~150 CE - Ptolemy</h3>
+                        <p>Developed the syntonic comma and explored the mathematical limits of just intonation.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1580s - Vincenzo Galilei</h3>
+                        <p>Father of Galileo Galilei, advocated for equal temperament using mathematical arguments.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1722 - J.S. Bach</h3>
+                        <p>"The Well-Tempered Clavier" demonstrated the musical possibilities of equal temperament tuning.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+
+    <script src="src/utils.js"></script>
+    <script>
+        // Simplified music math for interval calculator only
+        class IntervalCalculator {
+            constructor() {
+                this.initializeElements();
+                this.setupEventListeners();
+                this.calculateInterval();
+            }
+            
+            initializeElements() {
+                this.elements = {
+                    freq1: document.getElementById('freq1'),
+                    freq2: document.getElementById('freq2'),
+                    note1: document.getElementById('note1'),
+                    note2: document.getElementById('note2'),
+                    intervalName: document.getElementById('interval-name'),
+                    frequencyRatio: document.getElementById('frequency-ratio'),
+                    centsValue: document.getElementById('cents-value'),
+                    semitonesValue: document.getElementById('semitones-value'),
+                    etDeviation: document.getElementById('et-deviation')
+                };
+            }
+            
+            setupEventListeners() {
+                this.elements.freq1.addEventListener('input', () => this.calculateInterval());
+                this.elements.freq2.addEventListener('input', () => this.calculateInterval());
+                
+                // Preset buttons
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const ratio = parseFloat(btn.dataset.ratio);
+                        const baseFreq = parseFloat(this.elements.freq1.value);
+                        this.elements.freq2.value = (baseFreq * ratio).toFixed(1);
+                        this.calculateInterval();
+                    });
+                });
+            }
+            
+            calculateInterval() {
+                const f1 = parseFloat(this.elements.freq1.value);
+                const f2 = parseFloat(this.elements.freq2.value);
+                
+                if (!f1 || !f2 || f1 <= 0 || f2 <= 0) return;
+                
+                // Update note names
+                this.elements.note1.textContent = window.FourierUtils.frequencyToNote(f1);
+                this.elements.note2.textContent = window.FourierUtils.frequencyToNote(f2);
+                
+                // Calculate ratio (higher / lower)
+                const ratio = Math.max(f1, f2) / Math.min(f1, f2);
+                const cents = 1200 * Math.log2(ratio);
+                const semitones = 12 * Math.log2(ratio);
+                
+                // Equal temperament comparison
+                const etSemitones = Math.round(semitones);
+                const etCents = etSemitones * 100;
+                const deviation = cents - etCents;
+                
+                // Update display
+                this.elements.frequencyRatio.textContent = this.formatRatio(ratio);
+                this.elements.centsValue.textContent = cents.toFixed(1) + '¢';
+                this.elements.semitonesValue.textContent = semitones.toFixed(2);
+                this.elements.intervalName.textContent = this.getIntervalName(semitones);
+                this.elements.etDeviation.textContent = (deviation >= 0 ? '+' : '') + deviation.toFixed(1) + '¢';
+            }
+            
+            formatRatio(ratio) {
+                const commonRatios = [
+                    { value: 1.0, name: '1:1' },
+                    { value: 16/15, name: '16:15' },
+                    { value: 9/8, name: '9:8' },
+                    { value: 6/5, name: '6:5' },
+                    { value: 5/4, name: '5:4' },
+                    { value: 4/3, name: '4:3' },
+                    { value: 3/2, name: '3:2' },
+                    { value: 8/5, name: '8:5' },
+                    { value: 5/3, name: '5:3' },
+                    { value: 16/9, name: '16:9' },
+                    { value: 15/8, name: '15:8' },
+                    { value: 2.0, name: '2:1' }
+                ];
+                
+                for (const commonRatio of commonRatios) {
+                    const cents = Math.abs(1200 * Math.log2(ratio / commonRatio.value));
+                    if (cents < 10) {
+                        return `${commonRatio.name} (${ratio.toFixed(3)})`;
+                    }
+                }
+                
+                return `${ratio.toFixed(3)}:1`;
+            }
+            
+            getIntervalName(semitones) {
+                const intervals = [
+                    { cents: 0, name: 'Unison' },
+                    { cents: 100, name: 'Minor Second' },
+                    { cents: 200, name: 'Major Second' },
+                    { cents: 300, name: 'Minor Third' },
+                    { cents: 400, name: 'Major Third' },
+                    { cents: 500, name: 'Perfect Fourth' },
+                    { cents: 600, name: 'Tritone' },
+                    { cents: 700, name: 'Perfect Fifth' },
+                    { cents: 800, name: 'Minor Sixth' },
+                    { cents: 900, name: 'Major Sixth' },
+                    { cents: 1000, name: 'Minor Seventh' },
+                    { cents: 1100, name: 'Major Seventh' },
+                    { cents: 1200, name: 'Octave' }
+                ];
+                
+                const cents = semitones * 100;
+                let closest = intervals[0];
+                let smallestDiff = Math.abs(cents - intervals[0].cents);
+                
+                for (const interval of intervals) {
+                    const diff = Math.abs(cents - interval.cents);
+                    if (diff < smallestDiff) {
+                        smallestDiff = diff;
+                        closest = interval;
+                    }
+                }
+                
+                if (smallestDiff < 50) {
+                    const deviation = cents - closest.cents;
+                    if (Math.abs(deviation) > 5) {
+                        const dir = deviation > 0 ? '+' : '';
+                        return `${closest.name} (${dir}${deviation.toFixed(0)}¢)`;
+                    }
+                    return closest.name;
+                }
+                
+                return `${cents.toFixed(0)}¢`;
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new IntervalCalculator();
+        });
+    </script>
+</body>
+</html>

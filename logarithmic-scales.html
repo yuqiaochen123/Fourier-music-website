@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logarithmic Scales & Perception - Mathematical Reference</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/math-reference.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Logarithmic Scales & Perception</h1>
+                <p class="subtitle">Mathematical Foundations of Human Sensory Perception</p>
+            </div>
+        </header>
+
+        <main class="math-reference">
+            <!-- Introduction -->
+            <section class="intro-section">
+                <div class="definition-box">
+                    <h2>Mathematical Definition</h2>
+                    <p class="definition-text">
+                        <strong>Logarithmic scales</strong> are measurement systems where equal intervals represent equal ratios rather than 
+                        equal differences. In mathematical terms, if $x$ and $y$ are related logarithmically, then 
+                        $y = a \log_b(x) + c$ for constants $a$, $b$, and $c$. This creates a scale where multiplication 
+                        becomes addition: $\log(xy) = \log(x) + \log(y)$.
+                    </p>
+                </div>
+                
+                <div class="historical-context">
+                    <h3>Psychophysical Foundation</h3>
+                    <p>
+                        The mathematical basis for logarithmic scales in perception stems from the <strong>Weber-Fechner Law</strong>, 
+                        formulated by Ernst Heinrich Weber (1795-1878) and Gustav Theodor Fechner (1801-1887). This fundamental 
+                        psychophysical principle states that perceived intensity is proportional to the logarithm of physical stimulus 
+                        intensity, reflecting the mathematical structure of human sensory systems from molecular to neural levels.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Core Mathematical Theory -->
+            <section class="theory-section">
+                <h2>Mathematical Foundations</h2>
+                
+                <div class="theorem-box">
+                    <h3>Weber-Fechner Law</h3>
+                    <div class="math-content">
+                        <p>The mathematical relationship between physical stimulus and perceived sensation:</p>
+                        
+                        <div class="formula-block">
+                            $$S = k \log\left(\frac{I}{I_0}\right)$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>Parameter Definitions:</h4>
+                            <ul>
+                                <li><strong>$S$:</strong> Perceived sensation magnitude</li>
+                                <li><strong>$I$:</strong> Physical stimulus intensity</li>
+                                <li><strong>$I_0$:</strong> Threshold intensity (minimum detectable stimulus)</li>
+                                <li><strong>$k$:</strong> Proportionality constant (depends on sensory modality)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Mathematical Consequences:</h4>
+                            <ul>
+                                <li><strong>Multiplicative → Additive:</strong> Doubling intensity adds constant to perception</li>
+                                <li><strong>Ratio Sensitivity:</strong> Humans detect relative changes, not absolute changes</li>
+                                <li><strong>Dynamic Range:</strong> Logarithmic compression enables wide range processing</li>
+                                <li><strong>Scale Invariance:</strong> Same relative changes perceived equally across scale</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Steven's Power Law (Generalization)</h3>
+                    <div class="math-content">
+                        <p>A more general mathematical model of sensory perception:</p>
+                        
+                        <div class="formula-block">
+                            $$S = k(I - I_0)^n$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Exponent Values for Different Senses:</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>Brightness (vision):</strong> $n \approx 0.33$ (sublinear)
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Loudness (hearing):</strong> $n \approx 0.67$ (sublinear)
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Electric shock:</strong> $n \approx 3.5$ (superlinear)
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Line length (vision):</strong> $n \approx 1.0$ (linear)
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Logarithmic Special Case:</strong> When $n \to 0$, Steven's power law approaches 
+                            the Weber-Fechner logarithmic relationship through L'Hôpital's rule.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Musical Pitch Perception Mathematics</h3>
+                    <div class="math-content">
+                        <p>The mathematical basis for musical scales and pitch perception:</p>
+                        
+                        <div class="formula-block">
+                            $$\text{Perceived Pitch} = k \log_2\left(\frac{f}{f_{\text{ref}}}\right)$$
+                        </div>
+                        
+                        <div class="coefficient-formulas">
+                            <h4>Cent Scale (Logarithmic Pitch Measurement):</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>Definition:</strong>
+                                    $$\text{Cents} = 1200 \times \log_2\left(\frac{f_2}{f_1}\right)$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Semitone:</strong> 100 cents = $\log_2(\sqrt[12]{2}) = \frac{1}{12}$ octave
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Octave:</strong> 1200 cents = $\log_2(2) = 1$ octave
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Just Noticeable Difference:</strong> ≈ 5-6 cents for trained musicians
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Biological and Neural Basis -->
+            <section class="dft-section">
+                <h2>Biological & Neural Mathematics</h2>
+                
+                <div class="theorem-box">
+                    <h3>Cochlear Frequency Mapping</h3>
+                    <div class="math-content">
+                        <p>The inner ear implements logarithmic frequency analysis through mechanical mathematics:</p>
+                        
+                        <div class="formula-block">
+                            $$x = L \left[1 - \left(\frac{f}{f_{\max}}\right)^{-a}\right]$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>Cochlear Parameters:</h4>
+                            <ul>
+                                <li><strong>$x$:</strong> Distance from base (mm)</li>
+                                <li><strong>$L$:</strong> Total cochlear length ≈ 35 mm</li>
+                                <li><strong>$f$:</strong> Characteristic frequency (Hz)</li>
+                                <li><strong>$f_{\max}$:</strong> Highest frequency ≈ 20,000 Hz</li>
+                                <li><strong>$a$:</strong> Empirical constant ≈ 2.1</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Mathematical Implications:</h4>
+                            <ul>
+                                <li><strong>Logarithmic Spacing:</strong> High frequencies concentrated at base</li>
+                                <li><strong>Tonotopic Organization:</strong> Frequency → spatial position mapping</li>
+                                <li><strong>Natural FFT:</strong> Mechanical frequency analysis</li>
+                                <li><strong>Critical Bands:</strong> Logarithmically spaced frequency resolution</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Neural Firing Rate Mathematics</h3>
+                    <div class="math-content">
+                        <p>Auditory nerve firing rates follow logarithmic intensity encoding:</p>
+                        
+                        <div class="formula-block">
+                            $$R = R_{\text{spont}} + R_{\text{max}} \times \frac{\log(I/I_{\text{thresh}})}{\log(I_{\text{sat}}/I_{\text{thresh}})}$$
+                        </div>
+                        
+                        <div class="complexity-analysis">
+                            <h4>Neural Encoding Parameters:</h4>
+                            <ul>
+                                <li><strong>$R_{\text{spont}}$:</strong> Spontaneous firing rate ≈ 10-50 spikes/sec</li>
+                                <li><strong>$R_{\text{max}}$:</strong> Maximum evoked firing rate ≈ 200-400 spikes/sec</li>
+                                <li><strong>$I_{\text{thresh}}$:</strong> Threshold intensity for response</li>
+                                <li><strong>$I_{\text{sat}}$:</strong> Saturation intensity (maximum response)</li>
+                                <li><strong>Dynamic Range:</strong> ≈ 30-40 dB per neuron</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Information Theory of Logarithmic Encoding</h3>
+                    <div class="math-content">
+                        <p>Shannon information theory explains the optimality of logarithmic perception:</p>
+                        
+                        <div class="formula-block">
+                            $$I = -\log_2 P(x) \quad \text{bits}$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Information-Theoretic Advantages:</h4>
+                            <ul>
+                                <li><strong>Maximum Information:</strong> Logarithmic quantization maximizes transmitted information</li>
+                                <li><strong>Uniform Discrimination:</strong> Equal relative errors across dynamic range</li>
+                                <li><strong>Efficient Coding:</strong> Matches natural signal statistics</li>
+                                <li><strong>Noise Robustness:</strong> Relative encoding reduces multiplicative noise effects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Applications Across Disciplines -->
+            <section class="applications-section">
+                <h2>Mathematical Applications Across Sciences</h2>
+                
+                <div class="application-grid">
+                    <div class="application-card">
+                        <h3>🎵 Musical Mathematics</h3>
+                        <div class="math-content">
+                            <p><strong>Equal Temperament Tuning:</strong></p>
+                            <div class="formula-block">
+                                $$f_n = f_0 \times 2^{n/12}$$
+                            </div>
+                            <p>Logarithmic frequency spacing creates perceptually equal intervals. 
+                            Each semitone represents the same multiplicative factor: $\sqrt[12]{2}$.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>📊 Data Visualization</h3>
+                        <div class="math-content">
+                            <p><strong>Log-Scale Plotting:</strong></p>
+                            <div class="formula-block">
+                                $$y_{\text{plot}} = \log_{10}(y_{\text{data}})$$
+                            </div>
+                            <p>Logarithmic axes enable visualization of data spanning multiple orders of magnitude, 
+                            revealing power-law relationships and exponential trends.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🔊 Audio Engineering</h3>
+                        <div class="math-content">
+                            <p><strong>Decibel Scale:</strong></p>
+                            <div class="formula-block">
+                                $$\text{dB} = 20 \log_{10}\left(\frac{P}{P_{\text{ref}}}\right)$$
+                            </div>
+                            <p>Logarithmic amplitude measurement matches human loudness perception. 
+                            3 dB ≈ just noticeable difference, 10 dB ≈ perceived doubling.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>⭐ Astronomy</h3>
+                        <div class="math-content">
+                            <p><strong>Magnitude Scale:</strong></p>
+                            <div class="formula-block">
+                                $$m = -2.5 \log_{10}\left(\frac{F}{F_0}\right)$$
+                            </div>
+                            <p>Stellar brightness measured logarithmically. 5 magnitude difference = 100× flux difference. 
+                            Matches human brightness perception across vast dynamic range.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Mathematical Theory -->
+            <section class="theory-advanced">
+                <h2>Advanced Mathematical Concepts</h2>
+                
+                <div class="theorem-box">
+                    <h3>Scale Invariance and Self-Similarity</h3>
+                    <div class="math-content">
+                        <p>Logarithmic scales exhibit mathematical scale invariance:</p>
+                        
+                        <div class="formula-block">
+                            $$f(ax) = b f(x) + c$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Scale Invariance Properties:</h4>
+                            <ul>
+                                <li><strong>Functional Equation:</strong> $\log(ax) = \log(a) + \log(x)$</li>
+                                <li><strong>Fractal Geometry:</strong> Logarithmic spacing in fractal structures</li>
+                                <li><strong>Renormalization:</strong> Physical systems with logarithmic scaling laws</li>
+                                <li><strong>Critical Phenomena:</strong> Phase transitions show logarithmic scaling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Benford's Law and Natural Logarithms</h3>
+                    <div class="math-content">
+                        <p>The mathematical basis for digit frequency in natural datasets:</p>
+                        
+                        <div class="formula-block">
+                            $$P(d) = \log_{10}\left(1 + \frac{1}{d}\right)$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>First Digit Probabilities:</h4>
+                            <ul>
+                                <li><strong>1:</strong> 30.1% ($\log_{10}(2) \approx 0.301$)</li>
+                                <li><strong>2:</strong> 17.6% ($\log_{10}(1.5) \approx 0.176$)</li>
+                                <li><strong>3:</strong> 12.5% ($\log_{10}(4/3) \approx 0.125$)</li>
+                                <li><strong>9:</strong> 4.6% ($\log_{10}(10/9) \approx 0.046$)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Connection:</strong> Benford's law emerges naturally from scale-invariant processes 
+                            and multiplicative random variables, demonstrating the ubiquity of logarithmic structures in nature.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Logarithmic Differentiation and Growth</h3>
+                    <div class="math-content">
+                        <p>Calculus of logarithmic functions reveals proportional relationships:</p>
+                        
+                        <div class="formula-block">
+                            $$\frac{d}{dx} \log(f(x)) = \frac{f'(x)}{f(x)} = \frac{\text{relative change in } f}{\text{change in } x}$$
+                        </div>
+                        
+                        <div class="coefficient-formulas">
+                            <h4>Applications in Mathematical Modeling:</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>Exponential Growth:</strong>
+                                    $$\frac{dN}{dt} = rN \implies N(t) = N_0 e^{rt}$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Power Laws:</strong>
+                                    $$y = ax^b \implies \log y = \log a + b \log x$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Allometric Scaling:</strong>
+                                    $$M \propto L^3 \implies \log M = 3 \log L + \text{constant}$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Examples -->
+            <section class="examples-section">
+                <h2>Quantitative Examples</h2>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h3>Pitch Perception Example</h3>
+                        <div class="math-content">
+                            <p>Comparing 440 Hz (A4) to 880 Hz (A5):</p>
+                            <div class="formula-block">
+                                $$\text{Octave} = \log_2\left(\frac{880}{440}\right) = \log_2(2) = 1$$
+                            </div>
+                            <p><strong>Result:</strong> Exactly one octave, perceived as the same pitch class.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Decibel Calculation</h3>
+                        <div class="math-content">
+                            <p>Sound pressure level from 20 µPa to 2 Pa:</p>
+                            <div class="formula-block">
+                                $$\text{dB SPL} = 20 \log_{10}\left(\frac{2}{20 \times 10^{-6}}\right) = 100 \text{ dB}$$
+                            </div>
+                            <p><strong>Range:</strong> From hearing threshold to pain threshold.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>pH Scale Mathematics</h3>
+                        <div class="math-content">
+                            <p>Hydrogen ion concentration to pH:</p>
+                            <div class="formula-block">
+                                $$\text{pH} = -\log_{10}[\text{H}^+]$$
+                            </div>
+                            <p><strong>Example:</strong> [H⁺] = 10⁻⁷ M → pH = 7 (neutral)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Richter Scale</h3>
+                        <div class="math-content">
+                            <p>Earthquake magnitude from seismic amplitude:</p>
+                            <div class="formula-block">
+                                $$M = \log_{10}\left(\frac{A}{A_0}\right)$$
+                            </div>
+                            <p><strong>Interpretation:</strong> Magnitude 7 = 10× amplitude of magnitude 6.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Computational Aspects -->
+            <section class="computational-section">
+                <h2>Computational Mathematics</h2>
+                
+                <div class="theorem-box">
+                    <h3>Floating-Point Representation</h3>
+                    <div class="math-content">
+                        <p>Computer number systems use implicit logarithmic encoding:</p>
+                        
+                        <div class="formula-block">
+                            $$x = (-1)^s \times 2^{e-127} \times (1 + f)$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>IEEE 754 Single Precision:</h4>
+                            <ul>
+                                <li><strong>$s$:</strong> Sign bit (1 bit)</li>
+                                <li><strong>$e$:</strong> Exponent (8 bits, biased by 127)</li>
+                                <li><strong>$f$:</strong> Fractional mantissa (23 bits)</li>
+                                <li><strong>Dynamic Range:</strong> ≈ $10^{-38}$ to $10^{38}$</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Logarithmic Number Systems (LNS)</h3>
+                    <div class="math-content">
+                        <p>Alternative computer arithmetic using direct logarithmic representation:</p>
+                        
+                        <div class="formula-block">
+                            $$x = \text{sign} \times 2^{\text{log\_value}}$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Computational Advantages:</h4>
+                            <ul>
+                                <li><strong>Multiplication → Addition:</strong> $\log(xy) = \log(x) + \log(y)$</li>
+                                <li><strong>Division → Subtraction:</strong> $\log(x/y) = \log(x) - \log(y)$</li>
+                                <li><strong>Power → Multiplication:</strong> $\log(x^n) = n \log(x)$</li>
+                                <li><strong>Improved Precision:</strong> Better numerical stability for small numbers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+
+    <style>
+        .computational-section {
+            margin: 50px 0;
+        }
+
+        .computational-section h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+    </style>
+</body>
+</html>

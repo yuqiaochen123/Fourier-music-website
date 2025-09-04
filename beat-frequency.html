@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beat Frequency & Wave Interference - Mathematical Reference</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/math-reference.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="nav-header">
+                <a href="index.html" class="back-button">← Back to Home</a>
+                <h1>Beat Frequency & Wave Interference</h1>
+                <p class="subtitle">Mathematical Physics of Wave Superposition</p>
+            </div>
+        </header>
+
+        <main class="math-reference">
+            <!-- Introduction -->
+            <section class="intro-section">
+                <div class="definition-box">
+                    <h2>Physical-Mathematical Definition</h2>
+                    <p class="definition-text">
+                        <strong>Beat frequency</strong> is the amplitude modulation phenomenon that emerges when two sinusoidal waves 
+                        of slightly different frequencies interfere constructively and destructively in a periodic pattern. 
+                        Mathematically, it arises from trigonometric identities governing wave superposition, producing an 
+                        envelope frequency equal to the absolute difference between the component frequencies.
+                    </p>
+                </div>
+                
+                <div class="historical-context">
+                    <h3>Historical & Physical Context</h3>
+                    <p>
+                        Beat frequency phenomena were first mathematically analyzed by <strong>Galileo Galilei</strong> in his studies 
+                        of pendulum motion and musical consonance. The mathematical foundation lies in the superposition principle 
+                        of linear wave equations, demonstrating how complex wave behavior emerges from simple trigonometric 
+                        addition. This principle extends from classical acoustics to quantum mechanics, electromagnetic theory, 
+                        and modern signal processing.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Core Mathematical Theory -->
+            <section class="theory-section">
+                <h2>Mathematical Derivation</h2>
+                
+                <div class="theorem-box">
+                    <h3>Wave Superposition Principle</h3>
+                    <div class="math-content">
+                        <p>Starting with two sinusoidal waves of equal amplitude $A$ and frequencies $f_1$ and $f_2$:</p>
+                        
+                        <div class="formula-block">
+                            $$y_1(t) = A \sin(2\pi f_1 t)$$
+                            $$y_2(t) = A \sin(2\pi f_2 t)$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            <strong>Superposition:</strong>
+                            $$y_{\text{total}}(t) = y_1(t) + y_2(t) = A[\sin(2\pi f_1 t) + \sin(2\pi f_2 t)]$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Physical Assumptions:</h4>
+                            <ul>
+                                <li><strong>Linear Medium:</strong> Wave equation obeys superposition principle</li>
+                                <li><strong>Equal Amplitudes:</strong> Maximum beating contrast (can generalize)</li>
+                                <li><strong>Coherent Sources:</strong> Constant phase relationship</li>
+                                <li><strong>Small Frequency Difference:</strong> $|f_1 - f_2| \ll \frac{f_1 + f_2}{2}$</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Trigonometric Identity Application</h3>
+                    <div class="math-content">
+                        <p>Using the sum-to-product trigonometric identity:</p>
+                        
+                        <div class="formula-block">
+                            $$\sin A + \sin B = 2 \sin\left(\frac{A+B}{2}\right) \cos\left(\frac{A-B}{2}\right)$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Step-by-Step Derivation:</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>Step 1: Identify terms</strong>
+                                    $$A = 2\pi f_1 t, \quad B = 2\pi f_2 t$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Step 2: Calculate averages and differences</strong>
+                                    $$\frac{A+B}{2} = \pi(f_1 + f_2)t, \quad \frac{A-B}{2} = \pi(f_1 - f_2)t$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Step 3: Apply identity</strong>
+                                    $$y_{\text{total}}(t) = 2A \sin[\pi(f_1 + f_2)t] \cos[\pi(f_1 - f_2)t]$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Beat Frequency Formula</h3>
+                    <div class="math-content">
+                        <p>The final result reveals the mathematical structure of beating:</p>
+                        
+                        <div class="formula-block">
+                            $$y_{\text{total}}(t) = \underbrace{2A \cos[\pi(f_1 - f_2)t]}_{\text{Envelope}} \times \underbrace{\sin[\pi(f_1 + f_2)t]}_{\text{Carrier}}$$
+                        </div>
+                        
+                        <div class="coefficient-formulas">
+                            <h4>Component Analysis:</h4>
+                            <div class="formula-group">
+                                <div class="formula-item">
+                                    <strong>Envelope Frequency:</strong>
+                                    $$f_{\text{envelope}} = \frac{|f_1 - f_2|}{2}$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Beat Frequency (Audible Modulation):</strong>
+                                    $$f_{\text{beat}} = |f_1 - f_2|$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Carrier Frequency:</strong>
+                                    $$f_{\text{carrier}} = \frac{f_1 + f_2}{2}$$
+                                </div>
+                                <div class="formula-item">
+                                    <strong>Beat Period:</strong>
+                                    $$T_{\text{beat}} = \frac{1}{|f_1 - f_2|}$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Advanced Mathematical Analysis -->
+            <section class="dft-section">
+                <h2>Advanced Mathematical Analysis</h2>
+                
+                <div class="theorem-box">
+                    <h3>Amplitude Modulation Mathematics</h3>
+                    <div class="math-content">
+                        <p>Beat frequency is a special case of amplitude modulation (AM) with 100% modulation depth:</p>
+                        
+                        <div class="formula-block">
+                            $$y_{\text{AM}}(t) = A_c[1 + m \cos(2\pi f_m t)] \cos(2\pi f_c t)$$
+                        </div>
+                        
+                        <div class="parameters-box">
+                            <h4>Beat Frequency Special Case:</h4>
+                            <ul>
+                                <li><strong>Carrier Frequency:</strong> $f_c = \frac{f_1 + f_2}{2}$</li>
+                                <li><strong>Modulation Frequency:</strong> $f_m = \frac{|f_1 - f_2|}{2}$</li>
+                                <li><strong>Modulation Depth:</strong> $m = 1$ (100% modulation)</li>
+                                <li><strong>Carrier Amplitude:</strong> $A_c = A$ (original wave amplitude)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Mathematical Insight:</strong> Beat frequency represents the limiting case where 
+                            two separate oscillators create natural amplitude modulation through wave interference.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Fourier Analysis of Beat Patterns</h3>
+                    <div class="math-content">
+                        <p>Frequency domain representation of beating waves:</p>
+                        
+                        <div class="formula-block">
+                            $$\mathcal{F}\{2A \cos(\pi \Delta f \cdot t) \sin(\pi (f_1 + f_2) t)\}$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Spectral Components:</h4>
+                            <p>Using the product-to-sum identity: $\cos A \sin B = \frac{1}{2}[\sin(A+B) - \sin(A-B)]$</p>
+                            
+                            <div class="formula-block">
+                                $$y_{\text{total}}(t) = A[\sin(2\pi f_1 t) + \sin(2\pi f_2 t)]$$
+                            </div>
+                            
+                            <div class="properties-box">
+                                <h4>Frequency Spectrum:</h4>
+                                <ul>
+                                    <li><strong>Two Discrete Lines:</strong> At frequencies $f_1$ and $f_2$</li>
+                                    <li><strong>No Beat Frequency Component:</strong> Beat frequency appears only in amplitude envelope</li>
+                                    <li><strong>Sidebands:</strong> Beat pattern creates apparent sidebands in time domain</li>
+                                    <li><strong>Power Distribution:</strong> Equal power at $f_1$ and $f_2$</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Generalization to Multiple Frequencies</h3>
+                    <div class="math-content">
+                        <p>For $N$ sinusoidal components with frequencies $f_1, f_2, \ldots, f_N$:</p>
+                        
+                        <div class="formula-block">
+                            $$y_{\text{total}}(t) = \sum_{i=1}^{N} A_i \sin(2\pi f_i t + \phi_i)$$
+                        </div>
+                        
+                        <div class="complexity-analysis">
+                            <h4>Beat Frequency Combinations:</h4>
+                            <ul>
+                                <li><strong>Pairwise Beats:</strong> $|f_i - f_j|$ for all pairs $(i,j)$</li>
+                                <li><strong>Higher-Order Terms:</strong> $|f_i \pm f_j \pm f_k|$ (typically weaker)</li>
+                                <li><strong>Combination Tones:</strong> $|mf_i \pm nf_j|$ for small integers $m,n$</li>
+                                <li><strong>Complex Envelope:</strong> Multiple beating patterns superimposed</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Physical Applications -->
+            <section class="applications-section">
+                <h2>Physical & Engineering Applications</h2>
+                
+                <div class="application-grid">
+                    <div class="application-card">
+                        <h3>🎵 Musical Tuning Mathematics</h3>
+                        <div class="math-content">
+                            <p><strong>Tuning by Beat Elimination:</strong></p>
+                            <div class="formula-block">
+                                $$f_{\text{beat}} \to 0 \implies f_1 \to f_2$$
+                            </div>
+                            <p>Piano tuners use this principle: when beats disappear, frequencies match exactly. 
+                            The mathematical precision: $\Delta f < 0.1$ Hz for imperceptible beats.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>📻 Radio Heterodyning</h3>
+                        <div class="math-content">
+                            <p><strong>Frequency Down-Conversion:</strong></p>
+                            <div class="formula-block">
+                                $$f_{\text{IF}} = |f_{\text{RF}} - f_{\text{LO}}|$$
+                            </div>
+                            <p>Radio receivers use beat frequency principle to convert high-frequency signals 
+                            to manageable intermediate frequencies for processing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🔬 Precision Metrology</h3>
+                        <div class="math-content">
+                            <p><strong>Frequency Measurement:</strong></p>
+                            <div class="formula-block">
+                                $$\Delta f = f_{\text{unknown}} - f_{\text{reference}}$$
+                            </div>
+                            <p>Atomic clocks and precision oscillators use beat frequency methods to measure 
+                            frequency differences with extraordinary precision (parts in $10^{15}$).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="application-card">
+                        <h3>🌊 Optical Interferometry</h3>
+                        <div class="math-content">
+                            <p><strong>Phase Difference Detection:</strong></p>
+                            <div class="formula-block">
+                                $$I_{\text{total}} = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos(\Delta \phi)$$
+                            </div>
+                            <p>Laser interferometers use optical beating to detect minute path differences, 
+                            enabling gravitational wave detection and precision measurements.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quantum and Advanced Physics -->
+            <section class="theory-advanced">
+                <h2>Advanced Physics Applications</h2>
+                
+                <div class="theorem-box">
+                    <h3>Quantum Mechanical Beat Phenomena</h3>
+                    <div class="math-content">
+                        <p>In quantum mechanics, beat frequencies appear in state superposition:</p>
+                        
+                        <div class="formula-block">
+                            $$|\psi(t)\rangle = c_1 e^{-iE_1 t/\hbar}|1\rangle + c_2 e^{-iE_2 t/\hbar}|2\rangle$$
+                        </div>
+                        
+                        <div class="formula-block">
+                            <strong>Probability oscillation frequency:</strong>
+                            $$f_{\text{quantum beat}} = \frac{|E_1 - E_2|}{h}$$
+                        </div>
+                        
+                        <div class="properties-box">
+                            <h4>Quantum Applications:</h4>
+                            <ul>
+                                <li><strong>Atomic Transitions:</strong> Energy level differences create spectral lines</li>
+                                <li><strong>Molecular Dynamics:</strong> Vibrational and rotational state beating</li>
+                                <li><strong>Quantum Interference:</strong> Matter wave beating in double-slit experiments</li>
+                                <li><strong>NMR/MRI:</strong> Nuclear spin precession beating for medical imaging</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Nonlinear Beat Phenomena</h3>
+                    <div class="math-content">
+                        <p>In nonlinear systems, additional beat frequencies emerge:</p>
+                        
+                        <div class="formula-block">
+                            $$y_{\text{nonlinear}} = A(y_1 + y_2) + B(y_1 + y_2)^2 + C(y_1 + y_2)^3 + \ldots$$
+                        </div>
+                        
+                        <div class="algorithm-box">
+                            <h4>Nonlinear Beat Products:</h4>
+                            <ul>
+                                <li><strong>Second-Order:</strong> $|2f_1 - f_2|$, $|f_1 - 2f_2|$, $f_1 + f_2$</li>
+                                <li><strong>Third-Order:</strong> $|2f_1 \pm f_2|$, $|f_1 \pm 2f_2|$</li>
+                                <li><strong>Intermodulation:</strong> $|mf_1 \pm nf_2|$ for integers $m,n$</li>
+                                <li><strong>Chaos:</strong> Irregular beating in strongly nonlinear systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theorem-box">
+                    <h3>Relativistic Beat Frequency</h3>
+                    <div class="math-content">
+                        <p>Doppler effects modify beat frequencies in relativistic scenarios:</p>
+                        
+                        <div class="formula-block">
+                            $$f_{\text{observed}} = f_{\text{source}} \sqrt{\frac{1-\beta}{1+\beta}} \quad \text{where } \beta = \frac{v}{c}$$
+                        </div>
+                        
+                        <div class="convergence-note">
+                            <p><strong>Astrophysical Application:</strong> Binary pulsar systems show relativistic 
+                            beat frequency modulation, providing tests of general relativity and gravitational wave theory.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Practical Examples -->
+            <section class="examples-section">
+                <h2>Quantitative Examples</h2>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <h3>Piano Tuning Example</h3>
+                        <div class="math-content">
+                            <p>Tuning A4 (440 Hz) using A3 (220 Hz) octave:</p>
+                            <div class="formula-block">
+                                $$f_{\text{beat}} = |2 \times 220 - 440| = |440 - 440| = 0 \text{ Hz}$$
+                            </div>
+                            <p><strong>Result:</strong> Perfect octave produces no beats. Any detuning creates audible beats.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Guitar Tuning Mathematics</h3>
+                        <div class="math-content">
+                            <p>5th fret E string (329.63 Hz) vs open A string (220 Hz):</p>
+                            <div class="formula-block">
+                                $$f_{\text{beat}} = |329.63 - 330| = 0.37 \text{ Hz}$$
+                            </div>
+                            <p><strong>Interpretation:</strong> About 0.4 beats/second indicates slight detuning.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>AM Radio Mathematics</h3>
+                        <div class="math-content">
+                            <p>Mixing 1000 kHz carrier with 1000.5 kHz local oscillator:</p>
+                            <div class="formula-block">
+                                $$f_{\text{IF}} = |1000.5 - 1000| = 0.5 \text{ kHz} = 500 \text{ Hz}$$
+                            </div>
+                            <p><strong>Application:</strong> Down-converts RF to audio frequency for processing.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="example-card">
+                        <h3>Precision Frequency Measurement</h3>
+                        <div class="math-content">
+                            <p>Measuring unknown frequency against 10 MHz standard:</p>
+                            <div class="formula-block">
+                                $$f_{\text{unknown}} = 10,000,000 + f_{\text{beat}} \text{ Hz}$$
+                            </div>
+                            <p><strong>Precision:</strong> Beat frequency method enables measurements to µHz accuracy.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Fourier Music Explorer</a></p>
+        </footer>
+    </div>
+</body>
+</html>
